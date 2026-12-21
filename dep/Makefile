@@ -9,7 +9,7 @@ ifeq ($(ARCH),mac)
 	export LDFLAGS = $(CFLAGS)
 endif
 
-sdl2 = SDL2-2.0.7
+sdl2 = SDL2-2.32.10
 libsndfile = libsndfile-1.0.28
 libsamplerate = libsamplerate-0.1.9
 
@@ -21,7 +21,7 @@ all: $(sdl2) $(libsndfile) $(libsamplerate)
 $(sdl2):
 	wget -nc https://www.libsdl.org/release/$@.tar.gz
 	tar xf $@.tar.gz
-	cd $@ && ./configure --prefix="$(LOCAL)" --enable-input-tslib=no
+	cd $@ && ./configure --prefix="$(LOCAL)"
 	$(MAKE) -C $@
 	$(MAKE) -C $@ install
 
