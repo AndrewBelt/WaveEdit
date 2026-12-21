@@ -1,8 +1,11 @@
 VERSION = 1.1
 
-FLAGS = -Wall -Wextra -Wno-unused-parameter -g -Wno-unused -O3 -march=nocona -ffast-math \
+FLAGS = -Wall -Wextra -Wno-unused-parameter -g -Wno-unused -O3 -ffast-math \
 	-DVERSION=$(VERSION) -DPFFFT_SIMD_DISABLE \
 	-I. -Iext -Iext/imgui -Idep/include -Idep/include/SDL2
+ifneq (,$(filter x86_64-% i686-%,$(shell $(CC) -dumpmachine)))
+	FLAGS += -march=nocona
+endif
 CFLAGS =
 CXXFLAGS = -std=c++11
 LDFLAGS =
